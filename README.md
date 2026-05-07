@@ -1,5 +1,3 @@
-# Lab 1 - AI Ticket Triage
-
 Mini lab to demonstrate enterprise features: ticket creation, AI classification, manual override, and quality metrics.
 
 ## Tech Stack
