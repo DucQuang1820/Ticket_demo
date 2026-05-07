@@ -1,0 +1,104 @@
+﻿<main class="layout">
+  <header>
+    <h1>AI Ticket Triage</h1>
+    <p>Quy trình: Tạo vé → Phân loại → Review → Xem thống kê</p>
+  </header>
+
+  <!-- Thống kê -->
+  <section class="metrics">
+    <article>
+      <h2>Tổng</h2>
+      <p>{{ summary.total }}</p>
+    </article>
+    <article>
+      <h2>Đã phân loại</h2>
+      <p>{{ summary.analyzed }}</p>
+    </article>
+    <article>
+      <h2>Đã review</h2>
+      <p>{{ summary.reviewed }}</p>
+    </article>
+  </section>
+
+  <section class="panel-grid">
+    <!-- Form tạo vé mới -->
+    <article class="card">
+      <h3>Tạo Vé Mới</h3>
+
+      <label>Tiêu đề</label>
+      <input [(ngModel)]="newTicket.title" placeholder="VD: Payment failed for order #123" />
+
+      <label>Mô tả chi tiết</label>
+      <textarea [(ngModel)]="newTicket.description" rows="4"
+        placeholder="User cannot checkout, received timeout error."></textarea>
+
+      <button (click)="createTicket()" [disabled]="loading">Tạo Vé</button>
+    </article>
+
+    <!-- Phân loại + Ghi đè -->
+    <article class="card">
+      <h3>Phân Loại &amp; Review</h3>
+
+      <label>Chọn vé</label>
+      <select [(ngModel)]="selectedId">
+        <option [ngValue]="0">-- Chọn vé --</option>
+        <option *ngFor="let t of tickets" [ngValue]="t.id">
+          #{{ t.id }} - {{ t.title }}
+        </option>
+      </select>
+
+      <div class="row">
+        <button (click)="analyze()" [disabled]="loading">Phân Loại AI</button>
+        <button (click)="loadAll()" [disabled]="loading">Làm Mới</button>
+      </div>
+
+      <h4>Ghi Đè Thủ Công</h4>
+
+      <label>Category</label>
+      <select [(ngModel)]="override.category">
+        <option>Technical</option>
+        <option>Billing</option>
+        <option>Account</option>
+        <option>Other</option>
+      </select>
+
+      <label>Priority</label>
+      <select [(ngModel)]="override.priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+
+      <button (click)="saveOverride()" [disabled]="loading">Lưu</button>
+    </article>
+  </section>
+
+  <!-- Bảng danh sách vé -->
+  <section class="card table-card">
+    <h3>Danh Sách Vé</h3>
+    <p class="message">{{ message }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tiêu đề</th>
+          <th>Trạng thái</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Ngày tạo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of tickets">
+          <td>#{{ t.id }}</td>
+          <td>{{ t.title }}</td>
+          <td>{{ t.status }}</td>
+          <td>{{ t.category || "-" }}</td>
+          <td>{{ t.priority || "-" }}</td>
+          <td>{{ t.createdAt | date:"dd/MM HH:mm" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
